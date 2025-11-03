@@ -23,14 +23,14 @@ public class MqttConfig {
     private String password;
 
     @Bean
-    public MqttClient mqttClient() throws Exception {
+    public MqttClient mqttClient() throws org.eclipse.paho.client.mqttv3.MqttException {
         MqttClient client = new MqttClient(broker, clientId, new MemoryPersistence());
         MqttConnectOptions options = new MqttConnectOptions();
         options.setAutomaticReconnect(true);
         options.setCleanSession(true);
         options.setConnectionTimeout(10);
 
-        if (!username.isEmpty()) {
+        if (!username.isEmpty() && !password.isEmpty()) {
             options.setUserName(username);
             options.setPassword(password.toCharArray());
         }

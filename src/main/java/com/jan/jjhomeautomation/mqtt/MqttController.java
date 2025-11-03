@@ -14,13 +14,21 @@ public class MqttController {
     }
 
     @PostMapping("/publish")
-    public String publish(@RequestParam String topic, @RequestParam String message) throws MqttException {
+    public String publish(@RequestParam(required = true) String topic, @RequestParam(required = true) String message) throws MqttException {
+        if(topic.isEmpty() || message.isEmpty() || topic.contains(" ")) {
+            return "Invalid topic or message";
+        }
+
         mqttService.publish(topic, message);
         return "Message sent to " + topic;
     }
 
     @GetMapping("/subscribe")
-    public String subscribe(@RequestParam String topic) throws MqttException {
+    public String subscribe(@RequestParam(required = true) String topic) throws MqttException {
+        if(topic.isEmpty() ||  topic.contains(" ")) {
+            return "Invalid topic";
+        }
+
         mqttService.subscribe(topic);
         return "Subscribed to " + topic;
     }

@@ -1,9 +1,11 @@
 package com.jan.jjhomeautomation.mqtt;
 
+import lombok.extern.log4j.Log4j2;
 import org.eclipse.paho.client.mqttv3.*;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
+@Log4j2
 @Service
 public class MqttService {
 
@@ -20,12 +22,12 @@ public class MqttService {
         MqttMessage message = new MqttMessage(payload.getBytes());
         message.setQos(0);
         client.publish(topic, message);
-        System.out.println("Published to " + topic + ": " + payload);
+        log.info("Published to {}: {}", topic, payload);
     }
 
     public void subscribe(String topic) throws MqttException {
         client.subscribe(topic, (t, msg) -> {
-            System.out.println("Received on " + t + ": " + new String(msg.getPayload()));
+            log.info("Received on {}: {}",  t, new String(msg.getPayload()));
         });
     }
 
